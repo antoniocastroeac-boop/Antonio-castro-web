@@ -1,0 +1,145 @@
+:root {
+    --light-blue: #0096c7;
+    --mid-blue: #023e8a;
+    --dark-blue: #03045e;
+    --white: #ffffff;
+    --gold: #ffdd44;
+    --error-red: #e74c3c;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    background: linear-gradient(-45deg, var(--dark-blue), var(--mid-blue), var(--light-blue), #000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--light-blue);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.admin-panel {
+    display: none;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding-bottom: 50px;
+}
+
+h2,
+h3,
+h4 {
+    color: var(--gold);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+label {
+    color: #ddd;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.section-card.border-danger {
+    border-color: var(--error-red) !important;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.form-control,
+.form-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--light-blue);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(0, 150, 199, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--light-blue);
+    border: none;
+    font-weight: bold;
+}
+
+.btn-success {
+    background-color: var(--wsp-green);
+    /* Fallback if var not defined in root, using green */
+    background-color: #25d366;
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+
+.btn-danger {
+    background-color: var(--error-red);
+    border: none;
+}
+
+.table {
+    color: #eee;
+    --bs-table-bg: transparent;
+    --bs-table-color: #eee;
+}
+
+.table-dark {
+    --bs-table-bg: rgba(0, 0, 0, 0.5);
+}
+
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-accent-bg: rgba(255, 255, 255, 0.05);
+    color: #eee;
+}
+
+.table-hover>tbody>tr:hover>* {
+    --bs-table-accent-bg: rgba(255, 255, 255, 0.1);
+}
+
+.img-preview {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 2px solid var(--white);
+}
+
+/* Switch styles */
+.form-check-input:checked {
+    background-color: var(--gold);
+    border-color: var(--gold);
+}

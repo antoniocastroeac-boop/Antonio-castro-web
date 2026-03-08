@@ -1,0 +1,583 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Rifas Premium</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --light-blue: #0096c7;
+            --mid-blue: #023e8a;
+            --dark-blue: #03045e;
+            --white: #ffffff;
+            --gold: #ffdd44;
+            --error-red: #e74c3c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            background: linear-gradient(-45deg, var(--dark-blue), var(--mid-blue), var(--light-blue), #000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-panel {
+            display: none;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding-bottom: 50px;
+        }
+
+        h2,
+        h3,
+        h4 {
+            color: var(--gold);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        label {
+            color: #ddd;
+            font-weight: 500;
+        }
+
+        .section-card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-card.border-danger {
+            border-color: var(--error-red) !important;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--light-blue);
+            color: white;
+            box-shadow: 0 0 0 0.25rem rgba(0, 150, 199, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--light-blue);
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-success {
+            background-color: var(--wsp-green);
+            /* Fallback if var not defined in root, using green */
+            background-color: #25d366;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-danger {
+            background-color: var(--error-red);
+            border: none;
+        }
+
+        .table {
+            color: #eee;
+            --bs-table-bg: transparent;
+            --bs-table-color: #eee;
+        }
+
+        .table-dark {
+            --bs-table-bg: rgba(0, 0, 0, 0.5);
+        }
+
+        .table-striped>tbody>tr:nth-of-type(odd)>* {
+            --bs-table-accent-bg: rgba(255, 255, 255, 0.05);
+            color: #eee;
+        }
+
+        .table-hover>tbody>tr:hover>* {
+            --bs-table-accent-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        .img-preview {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 2px solid var(--white);
+        }
+
+        /* Switch styles */
+        .form-check-input:checked {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login -->
+    <div class="login-container" id="loginForm">
+        <h3 class="text-center mb-4">Acceso Admin</h3>
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="username">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password">
+        </div>
+        <button class="btn btn-primary w-100" onclick="login()">Ingresar</button>
+        <p class="text-danger mt-2 text-center" id="loginError"></p>
+    </div>
+
+    <!-- Panel -->
+    <div class="container admin-panel" id="adminPanel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Panel de Control</h2>
+            <button class="btn btn-danger btn-sm" onclick="logout()">Cerrar Sesión</button>
+        </div>
+
+        <!-- MANTENIMIENTO -->
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="section-card border-danger">
+                    <h4 class="text-danger">
+                        <i class="fas fa-lock"></i> Control de Acceso
+                        <span id="maintStatusBadge" class="badge bg-secondary ms-2"
+                            style="font-size: 0.6em; vertical-align: middle;">INACTIVO</span>
+                    </h4>
+
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="maintActive">
+                        <label class="form-check-label fw-bold" for="maintActive">Bloqueo Manual Inmediato</label>
+                    </div>
+
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="maintScheduleActive"
+                            onchange="toggleScheduleInputs()">
+                        <label class="form-check-label" for="maintScheduleActive">Activar Programación
+                            Automática</label>
+                    </div>
+
+                    <div id="scheduleInputs" style="display: none; padding-left: 20px; border-left: 2px solid #ddd;">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label>Inicio Mantenimiento</label>
+                                <input type="datetime-local" class="form-control" id="maintStart">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label>Fin Mantenimiento (Se mostrará al cliente)</label>
+                                <input type="datetime-local" class="form-control" id="maintEnd">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check form-switch mb-2 mt-3">
+                        <input class="form-check-input" type="checkbox" id="maintDailyActive"
+                            onchange="toggleDailyInputs()">
+                        <label class="form-check-label" for="maintDailyActive">Activar Horario Diario Recurrente (Ej:
+                            Cierre Nocturno)</label>
+                    </div>
+
+                    <div id="dailyInputs"
+                        style="display: none; padding-left: 20px; border-left: 2px solid var(--gold);">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label>Hora Inicio (HH:MM)</label>
+                                <input type="time" class="form-control" id="dailyStart">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label>Hora Fin (HH:MM)</label>
+                                <input type="time" class="form-control" id="dailyEnd">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="effectiveStatusMsg" class="alert alert-info mt-3"
+                        style="display: none; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> <strong>Estado Real:</strong> <span
+                            id="realStatusText">...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Precios -->
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h4>Precios y Ofertas</h4>
+                    <div class="mb-2">
+                        <label>Precio Unitario ($)</label>
+                        <input type="number" class="form-control" id="priceUnit">
+                    </div>
+                    <div class="mb-2">
+                        <label>Cantidad Pack Promo</label>
+                        <input type="number" class="form-control" id="packQty">
+                    </div>
+                    <div class="mb-2">
+                        <label>Precio Total Pack ($)</label>
+                        <input type="number" class="form-control" id="packPrice">
+                    </div>
+                    <div class="mb-2">
+                        <label>Precio Unitario en Pack ($)</label>
+                        <input type="number" class="form-control" id="packUnitPrice">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Textos -->
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h4>Textos y Contacto</h4>
+                    <div class="mb-2">
+                        <label>Teléfono (+569...)</label>
+                        <input type="text" class="form-control" id="contactPhone">
+                    </div>
+                    <div class="mb-2">
+                        <label>Email Contacto</label>
+                        <input type="text" class="form-control" id="contactEmail">
+                    </div>
+                    <div class="mb-2">
+                        <label>Título Pack</label>
+                        <input type="text" class="form-control" id="headerPack">
+                    </div>
+                    <div class="mb-2">
+                        <label>Etiqueta Ahorro</label>
+                        <input type="text" class="form-control" id="badgePack">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimos Pedidos -->
+        <div class="section-card">
+            <h4>Últimos Pedidos (Tiempo Real)</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID Orden</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Email</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Llenado dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Imágenes Carrusel -->
+        <div class="section-card">
+            <h4>Imágenes Carrusel</h4>
+            <div class="row" id="carouselContainer">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+
+        <div class="text-center mt-3 mb-5">
+            <button class="btn btn-success btn-lg px-5" onclick="saveConfig()">GUARDAR CAMBIOS</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        let currentConfig = {};
+
+        async function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            try {
+                const res = await axios.post('/api/login', { username: user, password: pass });
+                if (res.data.success && res.data.token) {
+                    // Guardar token y configurar Axios
+                    const token = res.data.token;
+                    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('adminPanel').style.display = 'block';
+                    loadConfig();
+                    loadOrders();
+                } else {
+                    throw new Error('Sin token');
+                }
+            } catch (e) {
+                document.getElementById('loginError').innerText = 'Credenciales Incorrectas';
+            }
+        }
+
+        function logout() {
+            // Limpiar token
+            delete axios.defaults.headers.common['Authorization'];
+            location.reload();
+        }
+
+        // ... loadConfig, loadOrders, uploadImage, saveConfig siguen usando axios
+        // Al haber configurado el header global, ya enviarán el token automáticamente.
+
+        async function loadConfig() {
+            const res = await axios.get('/api/config'); // Ahora enviará Auth header si fue seteado
+            currentConfig = res.data;
+
+            // Precios
+            document.getElementById('priceUnit').value = currentConfig.prices.unit;
+            document.getElementById('packQty').value = currentConfig.prices.pack_qty;
+            document.getElementById('packPrice').value = currentConfig.prices.pack_price;
+            document.getElementById('packUnitPrice').value = currentConfig.prices.pack_unit_price;
+
+            // Textos
+            document.getElementById('contactPhone').value = currentConfig.contact.phone || '';
+            document.getElementById('contactEmail').value = currentConfig.contact.email || '';
+            document.getElementById('headerPack').value = currentConfig.texts.pack_header || '';
+            document.getElementById('badgePack').value = currentConfig.texts.pack_badge || '';
+
+            // Mantenimiento
+            if (currentConfig.maintenance) {
+                document.getElementById('maintActive').checked = currentConfig.maintenance.active;
+                document.getElementById('maintScheduleActive').checked = currentConfig.maintenance.schedule_active;
+                document.getElementById('maintStart').value = currentConfig.maintenance.start || '';
+                document.getElementById('maintEnd').value = currentConfig.maintenance.end || '';
+
+                document.getElementById('maintDailyActive').checked = currentConfig.maintenance.daily_active || false;
+                document.getElementById('dailyStart').value = currentConfig.maintenance.daily_start || '00:00';
+                document.getElementById('dailyEnd').value = currentConfig.maintenance.daily_end || '00:00';
+
+                toggleScheduleInputs();
+                toggleDailyInputs();
+            }
+
+            updateMaintenanceStatus();
+            // Imágenes
+            const container = document.getElementById('carouselContainer');
+            container.innerHTML = '';
+            if (currentConfig.carousel_images) {
+                currentConfig.carousel_images.forEach((img, index) => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-2 mb-3 text-center';
+                    col.innerHTML = `
+                        <img src="${img}" class="img-preview mb-2">
+                        <input type="file" class="form-control form-control-sm" onchange="uploadImage(this, ${index})">
+                    `;
+                    container.appendChild(col);
+                });
+            }
+        }
+
+        function toggleScheduleInputs() {
+            const isActive = document.getElementById('maintScheduleActive').checked;
+            document.getElementById('scheduleInputs').style.display = isActive ? 'block' : 'none';
+        }
+
+        function toggleDailyInputs() {
+            const isActive = document.getElementById('maintDailyActive').checked;
+            document.getElementById('dailyInputs').style.display = isActive ? 'block' : 'none';
+        }
+
+        async function loadOrders() {
+            try {
+                // Ahora esto requiere AUTH. Axios lo enviará.
+                const res = await axios.get('/api/orders');
+                const orders = res.data.reverse(); // Más recientes primero
+                const tbody = document.getElementById('ordersTableBody');
+                tbody.innerHTML = '';
+                orders.forEach(order => {
+                    const row = `<tr>
+                        <td>${order.id}</td>
+                        <td>${new Date(order.date).toLocaleString()}</td>
+                        <td>${order.name}</td>
+                        <td>${order.email}</td>
+                        <td>$${order.amount.toLocaleString()}</td>
+                        <td><span class="badge bg-success">${order.status}</span></td>
+                    </tr>`;
+                    tbody.innerHTML += row;
+                });
+            } catch (e) { console.error("Error cargando ordenes:", e); }
+        }
+
+        async function uploadImage(input, index) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('type', 'carousel');
+
+            try {
+                const res = await axios.post('/api/upload', formData);
+                if (res.data.success) {
+                    // Actualizar ruta en config
+                    currentConfig.carousel_images[index] = res.data.path;
+                    alert('Imagen subida correctamente. Recuerda GUARDAR CAMBIOS.');
+                    // Refrescar vista previa
+                    input.previousElementSibling.src = res.data.path;
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Error subiendo imagen (Revise permisos)');
+            }
+        }
+
+        async function saveConfig() {
+            // Actualizar objeto config con valores de inputs
+            currentConfig.prices.unit = parseInt(document.getElementById('priceUnit').value);
+            currentConfig.prices.pack_qty = parseInt(document.getElementById('packQty').value);
+            currentConfig.prices.pack_price = parseInt(document.getElementById('packPrice').value);
+            currentConfig.prices.pack_unit_price = parseInt(document.getElementById('packUnitPrice').value);
+
+            currentConfig.contact.phone = document.getElementById('contactPhone').value;
+            currentConfig.contact.email = document.getElementById('contactEmail').value;
+            currentConfig.texts.pack_header = document.getElementById('headerPack').value;
+            currentConfig.texts.pack_badge = document.getElementById('badgePack').value;
+
+            // Mantenimiento Update
+            if (!currentConfig.maintenance) currentConfig.maintenance = {};
+            currentConfig.maintenance.active = document.getElementById('maintActive').checked;
+            currentConfig.maintenance.schedule_active = document.getElementById('maintScheduleActive').checked;
+            currentConfig.maintenance.start = document.getElementById('maintStart').value;
+            currentConfig.maintenance.end = document.getElementById('maintEnd').value;
+
+            currentConfig.maintenance.daily_active = document.getElementById('maintDailyActive').checked;
+            currentConfig.maintenance.daily_start = document.getElementById('dailyStart').value;
+            currentConfig.maintenance.daily_end = document.getElementById('dailyEnd').value;
+
+            // Recalcular visualmente antes de guardar (feedback inmediato)
+            updateMaintenanceStatus();
+
+            try {
+                await axios.post('/api/config', currentConfig);
+                alert('¡Configuración Guardada Exitosamente!');
+            } catch (e) {
+                console.error(e);
+                if (e.response && e.response.status === 401) alert("Sesión expirada. Vuelva a ingresar.");
+                else alert('Error al guardar');
+            }
+        }
+
+        function updateMaintenanceStatus() {
+            // Logica espejo del servidor para mostrar al admin por qué está bloqueado
+            const isManual = document.getElementById('maintActive').checked;
+            const isSchedule = document.getElementById('maintScheduleActive').checked;
+            const isDaily = document.getElementById('maintDailyActive').checked;
+
+            let isLocked = isManual;
+            let reason = isManual ? "Bloqueo Manual Activo" : "";
+
+            const now = new Date();
+
+            // Check Schedule
+            if (!isLocked && isSchedule) {
+                const startStr = document.getElementById('maintStart').value;
+                const endStr = document.getElementById('maintEnd').value;
+                if (startStr && endStr) {
+                    const start = new Date(startStr);
+                    const end = new Date(endStr);
+                    if (now >= start && now <= end) {
+                        isLocked = true;
+                        reason = "Programación por Fecha Activa";
+                    }
+                }
+            }
+
+            // Check Daily
+            if (!isLocked && isDaily) {
+                const currentTime = now.getHours() * 60 + now.getMinutes();
+                const startVal = document.getElementById('dailyStart').value;
+                const endVal = document.getElementById('dailyEnd').value;
+
+                if (startVal && endVal) {
+                    const [startH, startM] = startVal.split(':').map(Number);
+                    const [endH, endM] = endVal.split(':').map(Number);
+
+                    const startTime = startH * 60 + startM;
+                    const endTime = endH * 60 + endM;
+
+                    let inRange = false;
+                    if (startTime < endTime) {
+                        if (currentTime >= startTime && currentTime < endTime) inRange = true;
+                    } else {
+                        // Nocturno
+                        if (currentTime >= startTime || currentTime < endTime) inRange = true;
+                    }
+
+                    if (inRange) {
+                        isLocked = true;
+                        reason = "Horario Diario Activo";
+                    }
+                }
+            }
+
+            // Update UI
+            const badge = document.getElementById('maintStatusBadge');
+            const alertBox = document.getElementById('effectiveStatusMsg');
+            const statusText = document.getElementById('realStatusText');
+
+            if (isLocked) {
+                badge.className = 'badge bg-danger ms-2';
+                badge.innerText = 'CERRADO';
+
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert alert-danger mt-3';
+                statusText.innerText = `El sitio está CERRADO a los clientes. Razón: ${reason}`;
+            } else {
+                badge.className = 'badge bg-success ms-2';
+                badge.innerText = 'ABIERTO';
+
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert alert-success mt-3';
+                statusText.innerText = "El sitio está VISIBLE y operativo.";
+            }
+        }
+    </script>
+</body>
+
+</html>

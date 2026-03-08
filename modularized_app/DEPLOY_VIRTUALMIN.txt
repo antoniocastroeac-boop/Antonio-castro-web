@@ -1,0 +1,78 @@
+# Guía de Despliegue en Virtualmin/Webmin
+
+Esta aplicación es un servidor Node.js. Para desplegarla correctamente en un entorno Virtualmin (Apache/Nginx), sigue estos pasos.
+
+## 1. Requisitos del Servidor
+Asegúrate de tener instalados en tu servidor:
+-   **Node.js** (versión 18 o superior).
+-   **PM2** (Gestor de procesos): `npm install -g pm2`
+-   **Apache** o **Nginx** (Virtualmin lo instala por defecto).
+
+## 2. Subida de Archivos
+Sube el contenido de la carpeta `modularized_app` a tu servidor, por ejemplo en `/home/tu_usuario/domains/antoniocastro.cl/app`.
+> **NOTA:** No subas la carpeta `node_modules` local.
+
+Estructura sugerida:
+```
+/home/tu_usuario/domains/antoniocastro.cl/
+├── public_html/  (Archivos estáticos o vacío si usas ProxyPass completo)
+└── app/          (Aquí va el backend)
+    ├── package.json
+    ├── ecosystem.config.js
+    ├── src/
+    └── .env
+```
+
+## 3. Configuración
+1.  Entra a la carpeta de la app:
+    ```bash
+    cd /home/tu_usuario/domains/antoniocastro.cl/app
+    ```
+2.  Instala las dependencias:
+    ```bash
+    npm install --production
+    ```
+3.  Crea el archivo `.env` o renombra el ejemplo:
+    ```bash
+    cp .env.example .env
+    nano .env
+    ```
+    Edita las credenciales de correo y Flows.
+
+## 4. Iniciar la Aplicación (PM2)
+Inicia el proceso en segundo plano:
+```bash
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup
+```
+Esto levantará el servidor en `localhost:3000` (por defecto).
+
+## 5. Configurar Proxy Reverso (Apache/Virtualmin)
+Para que el dominio `antoniocastro.cl` muestre tu app Node.js:
+
+1.  Ve a **Virtualmin > Server Configuration > Edit Proxy Website**.
+2.  Activa **Proxy Pass**.
+3.  Configura:
+    -   **Proxy to URL**: `http://localhost:3000/`
+    -   **Path**: `/`
+4.  Guarda los cambios.
+
+### Opción Manual (Apache Config)
+Si prefieres editar el archivo de configuración de Apache (`/etc/apache2/sites-available/...`):
+
+```apache
+<VirtualHost *:443>
+    ServerName antoniocastro.cl
+    # ... SSL configs ...
+
+    # Proxy Config
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:3000/
+    ProxyPassReverse / http://localhost:3000/
+</VirtualHost>
+```
+
+## 6. Mantenimiento
+-   Para ver logs: `pm2 logs antonio-app`
+-   Para reiniciar: `pm2 restart antonio-app`

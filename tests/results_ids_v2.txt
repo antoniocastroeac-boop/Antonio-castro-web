@@ -1,0 +1,10 @@
+﻿­ƒÜÇ Iniciando Prueba de Estr├®s de Unicidad de IDs...
+­ƒö╣ Generando 100000 IDs (Simulando alta carga)...
+
+---------------------------------------------------
+Ô£à IDs Generados: 100000
+ÔØî Duplicados:    0
+ÔÅ▒´©Å Tiempo total:  0.412 segundos
+---------------------------------------------------
+­ƒÅå RESULTADO: PRUEBA SUPERADA EXITOSAMENTE.
+   La probabilidad de colisi├│n es estad├¡sticamente nula.

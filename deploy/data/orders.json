@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ORD-123456",
+    "date": "2023-10-27T10:00:00.000Z",
+    "name": "Cliente de Prueba",
+    "email": "cliente@test.com",
+    "amount": 3000,
+    "status": "PAGADO"
+  },
+  {
+    "id": "ORD-789012",
+    "date": "2023-10-27T12:30:00.000Z",
+    "name": "Maria Ejemplo",
+    "email": "maria@ejemplo.cl",
+    "amount": 10000,
+    "status": "PAGADO"
+  },
+  {
+    "id": "ORD-345678",
+    "date": "2023-10-27T14:15:00.000Z",
+    "name": "Juan Pérez",
+    "email": "juan.perez@email.com",
+    "amount": 2500,
+    "status": "PAGADO"
+  },
+  {
+    "id": "ORD-1767481274192-284F80",
+    "ticketNumber": 4,
+    "date": "2026-01-03T23:01:14.196Z",
+    "name": "Usuario Test",
+    "email": "test@usuario.cl",
+    "amount": 3000,
+    "status": "PAGADO"
+  }
+]

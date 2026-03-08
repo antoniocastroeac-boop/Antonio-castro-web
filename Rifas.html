@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteos Premium | Compra un Sticker y Gana</title>
+    <!-- Iconos Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de Color según tus requerimientos */
+        :root {
+            --light-blue: #0096c7;
+            /* Azul claro: 0096c7 */
+            --mid-blue: #023e8a;
+            /* Azul medio: 023e8a */
+            --dark-blue: #03045e;
+            /* Azul oscuro: 03045e */
+            --white: #ffffff;
+            --gold: #ffdd44;
+            --wsp-green: #25d366;
+            --error-red: #e74c3c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            /* Fondo Degradado Animado */
+            background: linear-gradient(-45deg, var(--dark-blue), var(--mid-blue), var(--light-blue), #000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Navbar */
+        nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(3, 4, 94, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--light-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px 60px 20px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+            font-size: 2.8rem;
+        }
+
+        /* --- ESTILO CARRUSEL --- */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 300%;
+            /* Ajustado por JS pero 300% para 3 slides es el default */
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide {
+            flex-shrink: 0;
+            width: 33.33%;
+            /* Se ajustará vía JS */
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            background: #000;
+            /* Fondo por defecto */
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 2;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            line-height: 1;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .nav-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* --- FIN ESTILO CARRUSEL --- */
+
+
+        /* Grid de Opciones de Compra */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--light-blue);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            color: var(--light-blue);
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .card .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .card .sticker-info {
+            color: #ddd;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        /* Estilos Tarjeta Destacada (4 con descuento) */
+        .card-featured {
+            border-color: var(--gold);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+            box-shadow: 0 0 25px rgba(255, 221, 68, 0.4);
+        }
+
+        .badge {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        /* Botones de Compra */
+        .btn-buy {
+            background: var(--light-blue);
+            color: var(--dark-blue);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            /* Para el spinner */
+        }
+
+        .btn-buy:hover:not(:disabled) {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-featured {
+            background: var(--gold);
+            color: var(--dark-blue);
+        }
+
+        .btn-featured:hover:not(:disabled) {
+            background: white;
+        }
+
+        .btn-buy:disabled {
+            background-color: #555 !important;
+            cursor: not-allowed;
+            opacity: 0.8;
+            color: #ddd;
+        }
+
+        /* Spinner para estado de carga */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--white);
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Sección de Bases Legales */
+        #legal-bases {
+            max-width: 900px;
+            width: 100%;
+            margin: 80px auto;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 1px solid var(--mid-blue);
+            text-align: left;
+        }
+
+        #legal-bases h2 {
+            text-align: center;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        #legal-bases h3 {
+            color: var(--light-blue);
+            margin-top: 30px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        #legal-bases p,
+        #legal-bases li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        #legal-bases ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        #legal-bases ul li {
+            margin-bottom: 8px;
+        }
+
+
+        /* Modal (Para Datos de Usuario) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--mid-blue);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 380px;
+            border: 1px solid var(--light-blue);
+        }
+
+        .modal-content h2 {
+            color: var(--light-blue);
+            margin-top: 0;
+        }
+
+        .modal-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #1a1a3a;
+            color: white;
+            transition: border-color 0.3s;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .input-error {
+            border-color: var(--error-red) !important;
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.8rem;
+            margin-top: -5px;
+            margin-bottom: 10px;
+            height: 15px;
+            /* Para evitar CLS */
+            display: block;
+            text-align: left;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            margin-top: 15px;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .btn-cancel:hover {
+            color: var(--white);
+        }
+
+        /* Footer y Enlaces */
+        footer {
+            background: var(--dark-blue);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+            border-top: 5px solid var(--mid-blue);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--light-blue);
+            font-size: 1.8rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .legal-tag {
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 20px;
+        }
+
+        /* Botón WhatsApp Flotante */
+        .wsp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--wsp-green);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .wsp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* --- NOTIFICACIÓN PERSONALIZADA (Snackbar) --- */
+        .notification-box {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 300;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: top 0.4s ease-out;
+            opacity: 0.95;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .notification-box.show {
+            top: 20px;
+        }
+
+        .notification-success {
+            background-color: var(--wsp-green);
+            color: var(--dark-blue);
+        }
+
+        .notification-error {
+            background-color: var(--error-red);
+            color: var(--white);
+        }
+
+        .modal-large {
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            /* Importante para que el padding no rompa el cálculo de altura */
+        }
+
+        .legal-text-content {
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+            /* CRUCIAL para que el scroll funcione dentro de un flex container */
+            padding-right: 10px;
+            text-align: left;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        /* Aseguramos que el contenido del modal use el modelo de caja correcto */
+        .modal-content,
+        .modal-content * {
+            box-sizing: border-box;
+        }
+
+        .legal-text-content h3 {
+            color: var(--light-blue);
+            margin-top: 25px;
+            font-size: 1.1rem;
+        }
+
+        .legal-text-content h4 {
+            color: var(--gold);
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .legal-text-content p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        .legal-text-content ul {
+            padding-left: 20px;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            line-height: 1;
+            z-index: 10;
+        }
+
+        .close-modal:hover {
+            color: var(--error-red);
+        }
+
+        /* Scrollbar styles for modal */
+        .legal-text-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .legal-text-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .legal-text-content::-webkit-scrollbar-thumb {
+            background: var(--mid-blue);
+            border-radius: 4px;
+        }
+
+        .legal-text-content::-webkit-scrollbar-thumb:hover {
+            background: var(--light-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-container {
+                height: 200px;
+            }
+
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+
+            .slide p {
+                font-size: 1rem;
+            }
+
+            .nav-button {
+                padding: 5px 10px;
+            }
+
+            .notification-box {
+                max-width: 90%;
+            }
+
+            #legal-bases {
+                margin: 40px auto;
+            }
+
+            #legal-bases {
+                margin: 40px auto;
+            }
+        }
+
+        /* Estilos para el Selector de Cantidad */
+        .qty-selector-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- SECCIÓN SOBRE MÍ (PREMIUM) --- */
+        .about-section {
+            padding: 80px 20px;
+            /* Degradado elegante de Azul Oscuro a Negro */
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #000000 100%);
+            color: var(--white);
+            border-top: 2px solid var(--mid-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Elemento decorativo de fondo */
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 150, 199, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        /* Contenedor de Texto con Efecto Glassmorphism */
+        .about-content {
+            background: rgba(255, 255, 255, 0.05);
+            /* Muy sutil */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ccc;
+            text-align: left;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 {
+            color: var(--gold);
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid var(--light-blue);
+            padding-left: 20px;
+        }
+
+        .about-text strong {
+            color: var(--white);
+        }
+
+        /* Galería de Imágenes */
+        .about-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            filter: brightness(0.9);
+        }
+
+        .about-img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 150, 199, 0.3);
+            /* Resplandor azul al hover */
+            border-color: var(--gold);
+            filter: brightness(1.1);
+        }
+
+        /* Responsive Avanzado */
+        @media (min-width: 900px) {
+            .about-container {
+                flex-direction: row;
+                align-items: flex-start;
+                /* Alinear arriba para que el texto largo no estire las fotos */
+            }
+
+            .about-content {
+                flex: 1.2;
+                /* El texto ocupa un poco más de espacio */
+                margin-right: 20px;
+            }
+
+            .about-gallery {
+                flex: 1;
+                grid-template-columns: 1fr;
+                /* Una columna de fotos a la derecha */
+                gap: 30px;
+            }
+
+            /* Hacemos que la galería sea más interesante en desktop: alternar o grid */
+            .about-gallery {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                align-items: stretch;
+            }
+
+            .about-img:nth-child(1) {
+                grid-column: span 2;
+                height: 300px;
+            }
+
+            /* Foto principal arriba */
+            .about-img:nth-child(2) {
+                height: 250px;
+            }
+
+            .about-img:nth-child(3) {
+                height: 250px;
+            }
+        }
+
+        .qty-btn {
+            background-color: var(--light-blue);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .total-display {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--light-blue);
+        }
+
+        .promo-badge {
+            font-size: 0.8rem;
+            color: var(--dark-blue);
+            background-color: var(--gold);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            display: inline-block;
+            font-weight: bold;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #legalModal {
+            z-index: 300;
+            /* Mayor que el modal de usuario (200) para que aparezca encima */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">RIFAS TOP</div>
+
+    </nav>
+
+    <div class="hero">
+
+        <h1>GANA PREMIOS INCREÍBLES</h1>
+        <p style="font-size: 1.2rem; max-width: 600px;">Compra un Sticker Digital y recibe tickets de participación.
+            ¡Participa en nuestros sorteos exclusivos!</p>
+
+        <!-- Carrusel de Premios Clickable -->
+        <div class="carousel-container" aria-live="polite">
+            <div class="slides-wrapper">
+                <!-- SLIDES CON IMAGENES -->
+                <div class="slide" data-index="0">
+                    <img src="images/1.jpg" alt="Premio 1">
+                </div>
+                <div class="slide" data-index="1">
+                    <img src="images/2.jpg" alt="Premio 2">
+                </div>
+                <div class="slide" data-index="2">
+                    <img src="images/3.jpg" alt="Premio 3">
+                </div>
+                <div class="slide" data-index="3">
+                    <img src="images/4.jpg" alt="Premio 4">
+                </div>
+                <div class="slide" data-index="4">
+                    <img src="images/5.jpg" alt="Premio 5">
+                </div>
+                <div class="slide" data-index="5">
+                    <img src="images/6.jpg" alt="Premio 6">
+                </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <button class="nav-button prev" onclick="moveSlide(-1)" aria-label="Anterior Slide">&#10094;</button>
+            <button class="nav-button next" onclick="moveSlide(1)" aria-label="Siguiente Slide">&#10095;</button>
+
+            <!-- Puntos de Navegación (Se generan con JS) -->
+            <div class="nav-dots" role="tablist"></div>
+        </div>
+        <!-- Fin Carrusel -->
+
+        <div class="pricing-grid">
+            <!-- Opción 1: Unitaria (Compra unitaria) -->
+            <div class="card" data-qty="1">
+                <h3>STICKER UNITARIO</h3>
+                <div class="price">$3.000</div>
+                <div class="sticker-info">
+                    <i class="fas fa-ticket-alt"></i> 1 Ticket de Sorteo
+                </div>
+                <button class="btn-buy" onclick="openModal(3000, 1)" aria-controls="userModal">COMPRAR 1 TICKET</button>
+            </div>
+
+            <!-- Opción 2: Oferta (4 con descuento) -->
+            <div class="card card-featured" data-qty="4">
+                <div class="badge">Ahorra $2.000</div>
+                <h3>PACK PRO</h3>
+                <div class="price">$10.000</div>
+                <div class="sticker-info">
+                    <i class="fas fa-ticket-alt"></i> 4 Tickets de Sorteo
+                </div>
+                <button class="btn-buy btn-featured" onclick="openModal(10000, 4)" aria-controls="userModal">COMPRAR 4
+                    TICKETS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido de la sección "Sobre Mí" -->
+    <section id="sobre-mi" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Mí</h2>
+                    <p>Hola, soy <strong>Antonio Castro</strong>, un orgulloso padre de cuatro hijos que son mi mayor
+                        alegría. Amo a mi familia con todo mi corazón y cada momento que compartimos es un regalo
+                        invaluable.</p>
+                    <p>La vida en dos ruedas me apasiona; las motos son una parte esencial de mi vida y me brindan la
+                        libertad que tanto disfruto. Además, tengo una adoración especial por los animales,
+                        especialmente por mis fieles compañeros: perros y caballos, que llenan mis días de amor
+                        incondicional y aventuras emocionantes.</p>
+                    <p>Soy un hombre de familia, pero también un soñador y aventurero en cada paseo. Mi vida es un viaje
+                        lleno de amor, risas y momentos cálidos que atesoro profundamente. <strong>¡Cada día es una
+                            nueva oportunidad para crear memorias inolvidables!</strong></p>
+                </div>
+            </div>
+
+            <div class="about-gallery">
+                <img src="sobre_mi/1.jpg" alt="Antonio Castro en moto" class="about-img">
+                <img src="sobre_mi/2.jpg" alt="Antonio Castro con su familia" class="about-img">
+                <img src="sobre_mi/3.jpg" alt="Antonio Castro y sus caballos" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Bases Legales (AHORA EN MODAL) -->
+    <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+        <div class="modal-content modal-large">
+            <button class="close-modal" onclick="closeLegalModal()">&times;</button>
+            <h2 id="legalTitle" style="color: var(--gold); text-align: center;">Términos y Bases Legales</h2>
+
+            <div class="legal-text-content">
+                <h3>Términos del Servicio</h3>
+                <p>La empresa a la que se adhieren los términos correspondientes corresponde a <strong>Productora
+                        EAC Spa Rut 78.288.613-4</strong></p>
+
+                <h3>I. Aspectos Generales</h3>
+                <p>El acceso y uso de este sitio web se rige por los términos y condiciones descritos a
+                    continuación, así como por la legislación que le fuere aplicable en la República de Chile y, en
+                    silencio de aquéllos o de ésta, por los estándares generalmente aceptados por el comercio
+                    electrónico. En consecuencia, todas las visitas y todas las compras y ventas que se realizaren
+                    en este sitio, como asimismo sus efectos jurídicos, quedarán regidos por estas reglas y
+                    sometidas a la legislación y a los estándares señalados.</p>
+                <p>Los términos y condiciones aquí descritos se entenderán formar parte de todas las compras y
+                    ventas que se ejecuten o celebren mediante los sistemas de oferta y comercialización
+                    comprendidos en este sitio web entre los usuarios de este sitio, en adelante indistintamente
+                    también como el/los “Usuario/s”, el/los “Consumidor/es” o el/los “Cliente/s”, y Productora EAC
+                    Spa, en adelante, la “Empresa”, la cual es titular y administradora del sitio web
+                    www.antoniocastro.cl, en adelante, el “sitio”.</p>
+                <p>Es requisito esencial para comprar en el Sitio la aceptación de los Términos y Condiciones. Al
+                    aceptar estos Términos y Condiciones, los usuarios declaran haberse informado de manera clara,
+                    comprensible e inequívoca de los mismos, y que han tenido la posibilidad de almacenarlos e
+                    imprimirlos. Para todos los efectos legales y, con el propósito que los usuarios del Sitio
+                    puedan comunicarse con la empresa, se designa como representante legal a don Edmilson Antonio
+                    Castro Peña, correo electrónico de contacto: edmilsoncastro5516@gmail.com</p>
+
+                <h3>II. Procedimiento para hacer uso del sitio web</h3>
+                <p>La Empresa informará, de manera inequívoca y fácilmente accesible, los pasos que el Cliente debe
+                    seguir para adquirir los productos ofrecidos por medio de este sitio, y le informará vía correo
+                    electrónico o whatsapp una vez que sea recibida la solicitud de compra del producto. Esta
+                    solicitud pasará por un proceso de validación de los datos del Cliente, de recolección de los
+                    productos del pedido en base al stock disponible y, finalmente, se cerrará la venta emitiéndose
+                    el documento correspondiente, el cual será enviado al Cliente. El sólo hecho que el Usuario siga
+                    los pasos que para tales efectos se indican en este sitio para efectuar una compra, equivale a
+                    aceptar que la Empresa ha dado cumplimiento efectivo a las condiciones contenidas en esta
+                    cláusula. Indicará, además, su dirección de correo postal o electrónico y los medios técnicos a
+                    disposición del Consumidor para identificar y corregir errores en el envío o en sus datos
+                    personales.</p>
+
+                <h3>III. Derechos de los Usuarios de este sitio</h3>
+                <p>Los Usuarios gozarán de todos los derechos que le reconoce la legislación sobre protección al
+                    consumidor vigente en el territorio de Chile, y además los que se le otorgan en estos términos y
+                    condiciones. La sola visita de este sitio en el cual se ofrecen determinados bienes, no impone a
+                    los Usuarios obligación alguna, a menos que haya aceptado en forma inequívoca las condiciones
+                    ofrecidas por la Empresa, en la forma indicada en estos términos y condiciones.</p>
+
+                <h3>IV. Protección de sus datos personales</h3>
+                <p>Los datos personales que entreguen los Usuarios sólo podrán ser utilizados por la Empresa para
+                    perfeccionar contratos de venta, recibir pagos y mejorar la labor de información y
+                    comercialización de los productos y servicios con los Usuarios, y no podrán ser entregados a
+                    terceros no relacionados con la Empresa. El Usuario dispondrá siempre de los derechos de
+                    información, rectificación y cancelación de sus datos personales de conformidad a la ley.</p>
+
+                <h3>V. Cambio y devolución de productos</h3>
+                <p>Los productos digitales no tienen cambio o devolución.</p>
+
+                <h3>VI. Derecho de retracto</h3>
+                <p>En las ventas celebradas por medio de este sitio el Consumidor no podrá retractarse del contrato
+                    celebrado.</p>
+
+                <h3>VII. Obligaciones especiales de la Empresa</h3>
+                <p>En las ventas efectuadas en este sitio, la Empresa informará su dirección de correo electrónico o
+                    WhatsApp y los medios técnicos a disposición del Usuario para identificar y corregir errores en
+                    el envío o en sus datos; y, si el documento electrónico en que se formalice el contrato fuera
+                    archivado, cómo será accesible al Consumidor. Estas obligaciones se entenderán cumplidas por el
+                    hecho de seguir el Usuario los pasos que se indican en el sitio para hacer una compra
+                    determinada.</p>
+
+                <h3>VIII. Medios de pago que se podrán utilizar en este sitio</h3>
+                <p>A menos que se señale una forma diferente para casos u ofertas específicos, los productos
+                    ofrecidos en este sitio sólo podrán ser pagados con:</p>
+                <ul>
+                    <li>1. Tarjetas de crédito bancarias habilitadas para consumir, emitidas en Chile. El uso de las
+                        referidas tarjetas se sujetará a lo establecido en estos Términos y Condiciones y en
+                        relación con su emisor, a lo pactado en los respectivos Contratos de Apertura y Reglamento
+                        de Uso. En caso de contradicción, predominará lo expresado en ese último instrumento;</li>
+                    <li>2. Tarjetas Red compra habilitadas para consumir, emitidas en Chile. El uso de las referidas
+                        tarjetas se sujetará a lo establecido en estos Términos y Condiciones y en relación con su
+                        emisor, a lo pactado en los respectivos Contratos de Apertura y Reglamento de Uso. En caso
+                        de contradicción, predominará lo expresado en ese último instrumento;</li>
+                    <li>3. Tarjetas de débito bancarias habilitadas para consumir, emitidas en Chile. El uso de las
+                        referidas tarjetas, se sujetará a lo establecido en estos Términos y Condiciones y en
+                        relación con su emisor, a lo pactado en los respectivos Contratos de Apertura y Reglamento
+                        de Uso. En caso de contradicción, predominará lo expresado en ese último instrumento;</li>
+                </ul>
+                <p>A mayor abundamiento, tratándose de tarjetas de crédito y débito bancarias aceptadas en este
+                    sitio, los aspectos relativos a éstas, tales como la fecha de emisión, caducidad, cupo,
+                    bloqueos, etc., se regirán por el respectivo Contrato de Apertura y Reglamento de Uso, de tal
+                    forma que la Empresa no tendrá responsabilidad en cualquiera de los aspectos señalados. El sitio
+                    podrá indicar determinadas condiciones de compra según el medio de pago que se utilice por el
+                    usuario.</p>
+
+                <h3>IX. Validación de datos para compras</h3>
+                <p>Por políticas de seguridad, ante cualquier irregularidad en las transacciones efectuadas por los
+                    Usuarios a través de este sitio, la Empresa podrá contactar a los Clientes vía telefónica o por
+                    correo electrónico, a fin de corroborar sus datos e intentar evitar posibles fraudes. En caso de
+                    no poder establecer el contacto con los Clientes en un plazo de veinticuatro horas luego de
+                    efectuada la compra en este sitio, la orden de compra será rechazada.</p>
+
+                <h3>X. Formación del consentimiento en los contratos celebrados en el sitio</h3>
+                <p>En este sitio la Empresa ofrecerá a los Usuarios determinados bienes, que podrán ser aceptados
+                    por aquéllos por vía electrónica, con los mecanismos que el mismo sitio ofrece para ello. La
+                    aceptación de oferta por parte del Usuario será vinculante para la Empresa siempre que ésta
+                    confirme la transacción, para lo cual verificará:</p>
+                <ul>
+                    <li>1. Que, en el momento de la aceptación de oferta, dispone de las especies en stock;</li>
+                    <li>2. Que los datos registrados por el Cliente en el sitio coinciden con los proporcionados al
+                        efectuar su aceptación;</li>
+                    <li>3. Que se valide y acepte el medio de pago ofrecido por el Usuario.</li>
+                </ul>
+
+                <h3>XI. Propiedad Intelectual e Industrial</h3>
+                <p>Los textos, imágenes, logos, signos distintivos, sonidos, animaciones, videos, códigos fuente y
+                    resto de contenidos incluidos en este sitio son propiedad de la Empresa, o ésta dispone, en su
+                    caso, del derecho de reproducción de los mismos y, en tal sentido, constituyen bienes protegidos
+                    por la legislación de propiedad intelectual e industrial vigente y aplicable.</p>
+                <p>Los STICKERS que de Publicitan y Venden es este Sitio son Productos Digitales los cuales se
+                    envían por medio de Mail, WhatsApp o cualquier otro medio digital, en ningún caso es un producto
+                    físico.</p>
+                <p>Cualquier transmisión, distribución, reproducción o almacenamiento, total o parcial, de los
+                    contenidos almacenados en este sitio, queda prohibido salvo previo y expreso consentimiento del
+                    titular de los mismos. No obstante, los Usuarios podrán llevar a cabo la reproducción o
+                    almacenamiento de los contenidos del sitio para su exclusivo uso personal, quedando expresa y
+                    terminantemente prohibida la reproducción de elementos o contenidos del sitio, realizados con
+                    ánimo de lucro o fines comerciales.</p>
+
+                <h3>XII. Jurisdicción y competencia y legislación aplicable</h3>
+                <p>Toda controversia surgida entre los Usuarios y la Empresa en relación con la interpretación y
+                    cumplimiento de los presentes términos y condiciones generales, y a las compras y ventas que
+                    dichas partes celebren en virtud de aquéllos, será sometida y resuelta por los Tribunales
+                    Ordinarios de Justicia de Concepción, a cuya jurisdicción y competencia los Usuarios y la
+                    Empresa se someten expresamente. Asimismo, para todos los efectos legales que fueren
+                    procedentes, estos términos y condiciones se regirán por las leyes de la República de Chile que
+                    le fueren aplicables en cada caso determinado.</p>
+
+                <hr style="border: 0; border-top: 1px solid var(--mid-blue); margin: 30px 0;">
+
+                <h3>BASES, REQUISITOS Y CONDICIONES DEL CONCURSO “Benelli 2021”</h3>
+                <p>En Santiago de chile, a xxxxxx 2025, comparece Edmilson Antonio Castro Peña, cédula de identidad
+                    número
+                    26.575.224-1, venezolano, casado, domiciliado para estos efectos en lago peñuelas 5468
+                    denavisur, casa,
+                    Comuna talcahuano, en adelante “El promotor” o “El organizador”, indistintamente, viene en
+                    establecer
+                    las bases, requisitos y condiciones en atención a las que se regirá la campaña publicitaria y
+                    sorteo de
+                    la moto que más adelante se individualiza, denominada “Benelli 2021”, dirigida a convocar la
+                    participación de toda persona interesada en ello, mediante la compra de uno o más Sticker, y que
+                    conoce
+                    y acepta las presentes bases, bajo las cláusulas que, a continuación, se indican:</p>
+
+                <h4>PRIMERO. DEFINICIONES</h4>
+                <p>a) PARTICIPANTE: Toda persona natural, con cédula de identidad vigente, que compre o adquiera uno
+                    más
+                    Sticker para participar en el proceso;
+                    <br>b) GANADOR: Aquel participante que, de acuerdo al sistema aleatorio de elección, obtenga un
+                    resultado positivo, resultando legítimo acreedor del premio descrito en la cláusula QUINTA;
+                    <br>c) SISTEMA ALEATORIO DE ELECCIÓN: Sistema de elección, Digital, que asegure la elección
+                    imparcial,
+                    transparente y aleatoria del ganador del concurso, mediante la asignación de un número de serie
+                    a cada
+                    Sticker emitido asociado a un participante;
+                    <br>d) PROMOTOR U ORGANIZADOR: persona encargada de dirigir y administrar el proceso de
+                    promoción,
+                    sorteo y transferencia al ganador del moto objeto del concurso;
+                    <br>e) PROPIETARIO: Persona que al momento del sorteo acredite tener la calidad de dueño del
+                    vehículo
+                    objeto del concurso, acreditando dicha calidad mediante el certificado de anotaciones vigentes
+                    emitido
+                    por Registro de Vehículos Motorizados del Servicio de Servicio de Registro Civil.
+                </p>
+
+                <h4>SEGUNDO. REQUISITOS PARA PARTICIPAR EN EL CONCURSO</h4>
+                <p>Podrán participar personas naturales, chilenos o extranjeros, con cédula de identidad vigente,
+                    que hayan
+                    comprado uno o más STICKERS directamente desde la página web www.antoniocastro.cl, y que no se
+                    encuentren afectos a una de las inhabilidades descritas en la cláusula SÉPTIMA.</p>
+
+                <h4>TERCERO. TITULARIDAD DEL STICKERS</h4>
+                <p>El STICKERS y su correspondiente comprobante de pago constituyen copulativamente un título
+                    nominativo que
+                    sólo podrá hacer efectivo la persona a cuyo nombre se encuentre registrada a compra del
+                    STICKERS, o su
+                    mandatario, o sus herederos, siendo necesaria la exhibición de ambos comprobantes para solicitar
+                    y
+                    exigir la adjudicación del premio del concurso.</p>
+
+                <h4>CUARTO. TÉRMINO PARA HACER VALER STICKERS GANADOR</h4>
+                <p>El término para hacer efectivo el STICKERS ganador, corresponde a treinta días corridos desde la
+                    publicación del ganador del sorteo en las RRSS del promotor, ello sin perjuicio de los otros
+                    medios de
+                    publicidad que hayan de utilizarse en el concurso, y de la notificación por correo electrónico o
+                    contacto telefónico que El Organizador establezca con el ganador.</p>
+
+                <h4>QUINTO. PREMIO</h4>
+                <p>Los ganadores del sorteo, conforme a las presentes bases, recibirá como premio:</p>
+                <p>1. Una moto Benelli 251 TRK o un millón de pesos a elección del ganador.</p>
+                <p>Todo libre de prohibiciones, gravámenes y multas al momento de la entrega, con permiso de
+                    circulación y
+                    seguro obligatorio actualizado a 2025, siendo asimismo de cargo del Organizador el pago de los
+                    gastos
+                    asociados a la transferencia del vehículo en su totalidad.</p>
+                <p>La entrega material del vehículo se realizará en la ciudad de Concepción a continuación de
+                    realizada la
+                    transferencia al ganador, la que deberá realizarse en el término de treinta días corridos desde
+                    realizado el sorteo.</p>
+
+                <h4>SEXTO. CONDICIONES PARA LA REALIZACIÓN DEL SORTEO</h4>
+                <p>a) por la compra de tu STICKERS con un valor ascendente a $3.000 (tres mil pesos) cada uno o 4
+                    STICKERS
+                    por $10.000 (diez mil pesos) entre el xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. Sin
+                    perjuicio de lo
+                    anterior, con motivo de un caso fortuito o fuerza mayor, el Organizador podrá poner término
+                    anticipado a
+                    la venta, procediéndose en tal caso informar dicha circunstancia en la página web que publicita
+                    el
+                    concurso.</p>
+                <p>b) Sin perjuicio de lo anterior, con motivo de un caso fortuito o fuerza mayor, el Organizador
+                    podrá
+                    poner término anticipado al concurso o dejarlo sin efecto, procediéndose en tal caso informar
+                    dicha
+                    circunstancia en la página web que publicita el concurso, y a la devolución del noventa por
+                    ciento de lo
+                    pagado, en el plazo de treinta días corridos desde la publicación respectiva.</p>
+                <p>C) El sorteo se realizará de manera pública y se transmitirá por cualquier medio audiovisual
+                    idóneo
+                    xxxxxxxxxxxxx 22hrs.</p>
+                <p>C) Se realizara acta Firmada por 2 veedores plenamente identificados quienes certificaran bajo
+                    declaración jurada la veracidad del sorteo.</p>
+
+                <h4>SÉPTIMO. EXCLUSIONES E INHABILIDDES</h4>
+                <p>Queda excluido de participar en el concurso El Organizador y sus parientes hasta el tercer grado
+                    de
+                    consanguineidad y segundo de afinidad inclusive. En caso de contravención, si éste o sus
+                    parientes
+                    resultaren ganadores, el sorteo podrá ser anulado a solicitud de quien se viere afectado,
+                    debiéndose
+                    proceder a un nuevo sorteo, dentro de treinta días corridos de declarada la nulidad del sorteo
+                    viciado.
+                </p>
+
+                <h4>OCTAVO. MODIFICACIÓN DE LAS BASES</h3>
+                    <p>El organizador, en caso de ser necesario, podrá aclarar, rectificar o enmendar las presentes
+                        bases,
+                        incluso una vez iniciado el sorteo, debiendo publicar cualquier alteración, conjuntamente
+                        con las bases,
+                        en la página web que promociona el concurso.</p>
+
+                    <h4>NOVENO. ACEPTACIÓN DEL CONTENIDO DE LAS BASES</h4>
+                    <p>La sola compra o adquisición de uno o más STICKERS por parte de los participantes importa la
+                        aceptación
+                        de éstos de las bases y condiciones del concurso, y de cada una de las cláusulas descritas
+                        en el
+                        presente instrumento.</p>
+                    <p>Los STICKERS que de Publicitan y Venden es este Sitio son Productos Digitales los cuales se
+                        envían por
+                        medio de Mail, WhatsApp o cualquier otro medio digital, en ningún caso es un producto
+                        físico.</p>
+
+                    <p style="margin-top: 40px;">
+                        <strong>Atte.<br>
+                            Edmilson Antonio Castro Peña<br>
+                            Organizador.</strong>
+                    </p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-buy" style="width: auto; padding: 10px 40px;"
+                    onclick="closeLegalModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="footer-links">
+            <a href="#" aria-label="Contacto de Ayuda">Contacto de Ayuda</a> |
+            <a href="#legal-bases" id="bases-link" aria-label="Bases Legales">Bases Legales</a>
+        </div>
+        <div class="legal-tag">
+            Marca registrada por XXXXXX &copy; 2023. Todos los derechos reservados.<br>
+            <small>La participación en el sorteo es accesoria y gratuita a la compra del sticker digital.</small>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/56949603283" class="wsp-float" target="_blank" aria-label="WhatsApp Ayuda">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal Formulario -->
+    <div id="userModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <h2 id="modalTitle">Comprar Tickets</h2>
+            <p>Ingresa tus datos para generar la orden de pago y asignarte tus números de rifa.</p>
+
+            <!-- Selector de Cantidad -->
+            <div class="qty-selector-container">
+                <label style="color: #ccc; font-size: 0.9rem; margin-bottom: 5px; display: block;">Cantidad de
+                    Tickets:</label>
+                <div class="qty-controls">
+                    <button type="button" class="qty-btn" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+                    <input type="number" id="ticketQty" value="1" min="1" readonly
+                        style="text-align: center; margin: 0; width: 60px;">
+                    <button type="button" class="qty-btn" onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="total-display">
+                Total a Pagar: <span id="totalPriceDisplay">$3.000</span>
+                <div id="promoBadge" class="promo-badge" style="display: none;">¡OFERTA ACTIVADA!</div>
+            </div>
+
+            <label for="name" class="sr-only">Nombre Completo</label>
+            <input type="text" id="name" placeholder="Nombre Completo" required aria-required="true"
+                aria-describedby="error-name">
+            <span class="error-message" id="error-name" aria-live="polite"></span>
+
+            <label for="email" class="sr-only">Correo Electrónico</label>
+            <input type="email" id="email" placeholder="Correo Electrónico" required aria-required="true"
+                aria-describedby="error-email">
+            <span class="error-message" id="error-email" aria-live="polite"></span>
+
+            <label for="phone" class="sr-only">Teléfono</label>
+            <div class="phone-input-group" style="display: flex; align-items: center; margin-bottom: 15px;">
+                <span
+                    style="background: var(--light-blue); color: white; padding: 10px 15px; border-radius: 8px 0 0 8px; font-weight: bold; border: 1px solid var(--light-blue);">+56</span>
+                <input type="tel" id="phone" placeholder="9 1234 5678" maxlength="9"
+                    style="border-radius: 0 8px 8px 0; border-left: none; width: 100%;" required aria-required="true"
+                    aria-describedby="error-phone" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+            <span class="error-message" id="error-phone" aria-live="polite"></span>
+
+            <div style="display: flex; align-items: start; gap: 10px; margin: 15px 0;">
+                <input type="checkbox" id="legal-check" style="width: 20px; height: 20px; margin: 0; cursor: pointer;">
+                <label for="legal-check" style="font-size: 0.9rem; color: #ccc; cursor: pointer;">
+                    He leído y acepto las <a href="#legal-bases"
+                        style="color: var(--gold); text-decoration: underline;">Bases Legales</a>.
+                </label>
+            </div>
+            <span class="error-message" id="error-legal" aria-live="polite"></span>
+
+            <button class="btn-buy" id="payButton" onclick="procesarPago()">GENERAR ORDEN DE PAGO (Flow)</button>
+            <button class="btn-cancel" onclick="closeModal()">Cancelar Compra</button>
+        </div>
+    </div>
+
+    <!-- Custom Notification Box (Reemplaza los alerts nativos) -->
+    <div id="notificationBox" class="notification-box" role="alert" aria-live="assertive"></div>
+
+    <script>
+        let currentPrice = 3000;
+        let currentQty = 1;
+        let currentTotal = 3000;
+        let isProcessing = false;
+
+        // --- LÓGICA DEL CARRUSEL ---
+        const slidesWrapper = document.querySelector('.slides-wrapper');
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const navDotsContainer = document.querySelector('.nav-dots');
+        let currentSlide = 0;
+        let carouselInterval;
+
+        function setupDots() {
+            slides.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dot.setAttribute('data-index', index);
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-label', `Ir al slide ${index + 1}`);
+                dot.onclick = () => showSlide(index);
+                navDotsContainer.appendChild(dot);
+            });
+        }
+
+        function showSlide(index) {
+            if (index >= totalSlides) {
+                index = 0;
+            } else if (index < 0) {
+                index = totalSlides - 1;
+            }
+
+            currentSlide = index;
+            const offset = -currentSlide * (100 / totalSlides);
+            slidesWrapper.style.transform = `translateX(${offset}%)`;
+
+            document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
+            document.querySelector(`.dot[data-index="${currentSlide}"]`).classList.add('active');
+
+            resetAutoAdvance();
+        }
+
+        function moveSlide(step) {
+            showSlide(currentSlide + step);
+        }
+
+        function startAutoAdvance() {
+            carouselInterval = setInterval(() => {
+                moveSlide(1);
+            }, 5000);
+        }
+
+        function resetAutoAdvance() {
+            clearInterval(carouselInterval);
+            startAutoAdvance();
+        }
+
+        // --- LÓGICA DE VERIFICACIÓN DE PAGO (Retorno de Flow) ---
+        async function checkPaymentStatus() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+
+            if (token) {
+                // Tuvimos un retorno de pago
+                showNotification('Verificando pago...', 'success');
+
+                try {
+                    const response = await fetch(`/api/check_status/${token}`);
+                    const data = await response.json();
+
+                    if (data.status === 2 || data.status === 'PAGADO' || data.commerceOrder) {
+                        // Status 2 es pagado en Flow. El mock devuelve commerceOrder y status 2
+                        showPaymentSuccessModal(data);
+                        // Limpiar la URL para que no verifique de nuevo al recargar
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    } else {
+                        showNotification('El pago no fue completado o está pendiente.', 'error');
+                    }
+                } catch (error) {
+                    console.error("Error verificando pago:", error);
+                    showNotification('Error verificando el estado del pago.', 'error');
+                }
+            }
+        }
+
+        function showPaymentSuccessModal(data) {
+            // Reutilizamos el modal de usuario o creamos uno dinámico
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="successModal" class="modal" style="display: flex;">
+                    <div class="modal-content" style="text-align: center; border-color: var(--wsp-green);">
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--wsp-green); margin-bottom: 20px;"></i>
+                        <h2 style="color: var(--white);">¡Pago Exitoso!</h2>
+                        <p style="font-size: 1.1rem; margin-bottom: 20px;">Gracias <strong>${data.userName || 'Cliente'}</strong>.</p>
+                        <p>Hemos enviado un correo a <strong>${data.payer || data.email}</strong> con tu pack de stickers.</p>
+                        <p style="font-size: 0.9rem; color: #aaa; margin-top: 10px;">ID Orden: ${data.commerceOrder}</p>
+                        <button onclick="document.getElementById('successModal').remove()" class="btn-buy" style="margin-top: 20px; background: var(--wsp-green); color: white;">ENTENDIDO</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        window.addEventListener('load', () => {
+            slidesWrapper.style.width = `${totalSlides * 100}%`;
+            slides.forEach(slide => slide.style.width = `${100 / totalSlides}%`);
+            setupDots();
+            showSlide(0);
+            startAutoAdvance();
+
+            // Verificamos si venimos de un pago
+            checkPaymentStatus();
+        });
+
+        // --- LÓGICA DE COMPRA Y FLOW (Validación, Modal, Notificaciones) ---
+
+        function showNotification(message, type = 'success') {
+            const box = document.getElementById('notificationBox');
+            box.textContent = message;
+            box.classList.remove('notification-success', 'notification-error');
+
+            if (type === 'success') {
+                box.classList.add('notification-success');
+            } else if (type === 'error') {
+                box.classList.add('notification-error');
+            }
+
+            box.classList.add('show');
+            setTimeout(() => {
+                box.classList.remove('show');
+            }, 4000);
+        }
+
+        // --- LÓGICA DE ACTUALIZACIÓN DE PRECIOS Y CANTIDAD ---
+
+        function updateModalState() {
+            const qtyInput = document.getElementById('ticketQty');
+            const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+            const promoBadge = document.getElementById('promoBadge');
+            const modalTitle = document.getElementById('modalTitle');
+
+            qtyInput.value = currentQty;
+
+            // Lógica de Precios DINÁMICA
+            // Valores por defecto si no han cargado (Fallback)
+            const prices = window.prices || { unit: 3000, pack_qty: 4, pack_unit_price: 2500 };
+
+            let unitPrice = prices.unit;
+            if (currentQty >= prices.pack_qty) {
+                unitPrice = prices.pack_unit_price;
+                promoBadge.style.display = 'inline-block';
+                promoBadge.textContent = '¡OFERTA APLICADA!';
+            } else {
+                promoBadge.style.display = 'none';
+            }
+
+            currentTotal = currentQty * unitPrice;
+            totalPriceDisplay.textContent = `$${currentTotal.toLocaleString('es-CL')}`;
+
+            // Actualizar título
+            if (currentQty === 1) modalTitle.textContent = 'Comprar Sticker';
+            else if (currentQty === prices.pack_qty) modalTitle.textContent = 'Comprar Pack Pro';
+            else modalTitle.textContent = `Comprar ${currentQty} Stickers`;
+        }
+
+        function changeQty(delta) {
+            let newQty = currentQty + delta;
+            if (newQty < 1) newQty = 1; // Mínimo 1
+            if (newQty > 100) newQty = 100; // Máximo arbitrario por seguridad
+
+            currentQty = newQty;
+            updateModalState();
+        }
+
+        function openModal(priceIgnored, qty = 1) {
+            // Reiniciar estado
+            currentQty = qty;
+
+            updateModalState();
+
+            document.getElementById('userModal').style.display = 'flex';
+            // Enfocar el primer input para accesibilidad
+            // Pequeño timeout para asegurar que el display:flex se aplicó
+            setTimeout(() => document.getElementById('name').focus(), 50);
+        }
+
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+            // Limpiar errores e inputs al cerrar
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('legal-check').checked = false;
+            document.getElementById('error-legal').textContent = '';
+
+            // Asegurar que el botón de pago esté restaurado
+            const payButton = document.getElementById('payButton');
+            payButton.innerHTML = 'GENERAR ORDEN DE PAGO (Flow)';
+            payButton.disabled = false;
+            isProcessing = false;
+
+            // Reset a default por si acaso
+            currentQty = 1;
+        }
+
+        function validateInputs(name, email, phone) {
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Validación: Usuario ingresa 9 dígitos (ej: 9 1234 5678)
+            // El prefijo +56 es visual y se agrega al procesar
+            const phoneRegex = /^9\d{8}$/; // Debe empezar con 9 y tener 8 dígitos más (Total 9)
+
+            // Reset errors
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            if (name.trim().length < 3) {
+                document.getElementById('name').classList.add('input-error');
+                document.getElementById('error-name').textContent = 'El nombre es muy corto.';
+                isValid = false;
+            }
+
+            if (!emailRegex.test(email)) {
+                document.getElementById('email').classList.add('input-error');
+                document.getElementById('error-email').textContent = 'Ingresa un correo válido.';
+                isValid = false;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                document.getElementById('phone').classList.add('input-error');
+                document.getElementById('error-phone').textContent = 'Ingresa un celular válido (9 dígitos, empezando con 9).';
+                isValid = false;
+            }
+
+            // Validar Checkbox Legal
+            const legalCheck = document.getElementById('legal-check');
+            if (!legalCheck.checked) {
+                document.getElementById('error-legal').textContent = 'Debes aceptar las Bases Legales para continuar.';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        /**
+         * FUNCIÓN CLAVE: Procesa el pago, valida y simula la obtención del token de Flow.
+         */
+        async function procesarPago() {
+            if (isProcessing) return;
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const rawPhone = document.getElementById('phone').value;
+
+            // Validamos lo que ingresó el usuario
+            if (!validateInputs(name, email, rawPhone)) {
+                showNotification("Hay errores en el formulario, revísalos.", 'error');
+                return;
+            }
+
+            // Agregamos el prefijo para el backend/Flow
+            const phone = "+56" + rawPhone;
+
+            isProcessing = true;
+            const payButton = document.getElementById('payButton');
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+            payButton.disabled = true;
+
+            try {
+                // 1. Crear Orden de Pago en Backend
+                // Esto generará un token (Real o Mock según configuración del server)
+                const response = await fetch('/api/create_payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: currentTotal,
+                        email: email,
+                        name: name,
+                        phone: phone,
+                        tickets: currentQty,
+                        subject: `Compra de Sticker(s) - ${currentQty} Ticket(s)`
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Error al conectar con el servidor.');
+                }
+
+                const data = await response.json();
+
+                // 2. Redirigir a la Pasarela (o Mock)
+                // En modo prueba, data.url es localhost:3000/mock_flow_payment
+                // En produccion, es la url de flow
+
+                showNotification(`¡Orden creada! Redirigiendo a pago...`, 'success');
+                payButton.innerHTML = 'REDIRECCIONANDO...';
+
+                setTimeout(() => {
+                    // Si es el mock local, necesitamos adjuntar el token si no viene en la URL
+                    // El server devuelve { url, token }
+                    if (data.url.includes('mock_flow_payment')) {
+                        window.location.href = `${data.url}?token=${data.token}`;
+                    } else {
+                        // Flow retorna la URL lista con token usualmente, pero si usamos create, 
+                        // Flow nos da una url base y enviamos parámetros POST o GET. 
+                        // Revisando server.js: Flow requiere un POST a su endpoint con form-data si es redireccion directa,
+                        // O devolvemos la URL de pago retornada por la API de Flow.
+                        // Revisando server.js: devuelve `response.data` de Flow.
+                        // La API de Flow `payment/create` retorna `{ url: "...", token: "..." }`.
+                        // Para Flow normal, redirigimos a: data.url + '?token=' + data.token
+                        window.location.href = `${data.url}?token=${data.token}`;
+                    }
+                }, 1000);
+
+            } catch (error) {
+                console.error("Error en el proceso de pago:", error);
+                showNotification("Error: No se pudo generar el pago. Intenta de nuevo.", 'error');
+
+                // Restaurar el estado del botón
+                payButton.innerHTML = 'GENERAR ORDEN DE PAGO (Flow)';
+                payButton.disabled = false;
+                isProcessing = false;
+            }
+        }
+
+        function openLegalModal() {
+            document.getElementById('legalModal').style.display = 'flex';
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legalModal').style.display = 'none';
+        }
+
+        // Lógica de Scroll Suave para Bases Legales y otros enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return; // Ignorar enlaces vacíos
+
+                // Si el enlace apunta a #legal-bases, abrir el modal en lugar de scroll
+                if (targetId === '#legal-bases') {
+                    e.preventDefault();
+                    openLegalModal();
+                    return;
+                }
+
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+    </script>
+    <!-- SCRIPT DE CONFIGURACIÓN DINÁMICA AVANZADA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/config');
+                const config = await response.json();
+
+                // 1. LÓGICA DE MANTENIMIENTO INTELIGENTE
+                let isMaintenance = config.maintenance && config.maintenance.active;
+                let endMessage = "";
+
+                if (config.maintenance && config.maintenance.schedule_active) {
+                    const now = new Date();
+                    const start = new Date(config.maintenance.start);
+                    const end = new Date(config.maintenance.end);
+
+                    if (now >= start && now <= end) {
+                        isMaintenance = true;
+                        if (config.maintenance.end) {
+                            endMessage = `Estaremos de vuelta el: ${new Date(config.maintenance.end).toLocaleString()}`;
+                        }
+                    }
+                }
+
+                // Verificar Programación Diaria (Frontend)
+                if (!isMaintenance && config.maintenance && config.maintenance.daily_active) {
+                    const now = new Date();
+                    const currentTime = now.getHours() * 60 + now.getMinutes();
+
+                    const [startH, startM] = config.maintenance.daily_start.split(':').map(Number);
+                    const [endH, endM] = config.maintenance.daily_end.split(':').map(Number);
+
+                    const startTime = startH * 60 + startM;
+                    const endTime = endH * 60 + endM;
+
+                    if (startTime < endTime) {
+                        if (currentTime >= startTime && currentTime < endTime) isMaintenance = true;
+                    } else {
+                        if (currentTime >= startTime || currentTime < endTime) isMaintenance = true;
+                    }
+
+                    if (isMaintenance) endMessage = `Abrimos nuevamente a las ${config.maintenance.daily_end} hrs.`;
+                }
+
+                if (isMaintenance) {
+                    // MODO MANTENIMIENTO ACTIVO -> Redirigir al Cover
+                    window.location.href = '/cover.html';
+                    return; // Detener ejecución
+                }
+
+
+                // 2. ACTUALIZAR PRECIOS
+                const priceUnitDisplay = document.getElementById('priceUnitDisplay');
+                if (priceUnitDisplay) priceUnitDisplay.innerText = `$${config.prices.unit.toLocaleString()}`;
+
+                // Pack
+                const packQty = document.getElementById('packQtyDisplay');
+                const packPrice = document.getElementById('packPriceDisplay');
+                const packUnit = document.getElementById('packUnitPriceDisplay');
+                const packBadge = document.getElementById('packSavingsDisplay');
+
+                if (packQty) packQty.innerText = config.prices.pack_qty;
+                if (packPrice) packPrice.innerText = `$${config.prices.pack_price.toLocaleString()}`;
+                if (packUnit) packUnit.innerText = `$${config.prices.pack_unit_price.toLocaleString()}`;
+                if (packBadge) packBadge.innerText = config.texts.pack_badge;
+
+                // 3. ACTUALIZAR CONTACTO
+                const phoneElements = document.querySelectorAll('.dynamic-phone');
+                // Nota: Asegúrate de agregar la clase 'dynamic-phone' a los elementos HTML donde quieras mostrar el teléfono
+
+                // Actualizar links de contacto si existen IDs específicos
+                // Aquí asumiremos que el usuario agregará IDs si necesita, o usamos selectores genéricos si fuera necesario.
+                // Como no hay IDs en el HTML original para todo, al menos actualizamos lo que sea crítico si lo encontramos.
+
+                // 4. ACTUALIZAR CARRUSEL
+                const slideImages = document.querySelectorAll('.slide img');
+                config.carousel_images.forEach((src, index) => {
+                    if (slideImages[index]) slideImages[index].src = src;
+                });
+
+                // Global variables for payment logic
+                window.prices = config.prices;
+
+            } catch (error) {
+                console.error("Error cargando configuración:", error);
+            }
+        });
+    </script>
+</body>
+
+</html>

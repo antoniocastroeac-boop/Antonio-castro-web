@@ -1,0 +1,19 @@
+{
+    "name": "antonio-rifas-app",
+    "version": "1.0.0",
+    "description": "Aplicación de Rifas Modularizada",
+    "main": "src/server/app.js",
+    "scripts": {
+        "start": "node src/server/app.js",
+        "dev": "nodemon src/server/app.js"
+    },
+    "dependencies": {
+        "axios": "^1.13.2",
+        "body-parser": "^2.2.1",
+        "cors": "^2.8.5",
+        "express": "^5.2.1",
+        "form-data": "^4.0.5",
+        "multer": "^2.0.2",
+        "nodemailer": "^7.0.11"
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "prices": {
+    "unit": 3000,
+    "pack_qty": 4,
+    "pack_price": 10000,
+    "pack_unit_price": 2500
+  },
+  "texts": {
+    "ticket_header": "STICKER UNITARIO",
+    "pack_header": "PACK PRO",
+    "pack_badge": "Ahorra $2.000"
+  },
+  "contact": {
+    "phone": "+56949603283",
+    "email": ""
+  },
+  "carousel_images": [
+    "images/1.jpg",
+    "images/2.jpg",
+    "images/3.jpg",
+    "images/4.jpg",
+    "images/5.jpg",
+    "images/6.jpg"
+  ],
+  "maintenance": {
+    "active": true,
+    "schedule_active": false,
+    "start": "",
+    "end": "",
+    "daily_active": false,
+    "daily_start": "00:00",
+    "daily_end": "00:00"
+  },
+  "active": true,
+  "maintenance_mode": true
+}

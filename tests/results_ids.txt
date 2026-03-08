@@ -1,0 +1,9 @@
+﻿­ƒÜÇ Iniciando Prueba de Estr├®s de Unicidad de IDs...
+­ƒö╣ Generando 100000 IDs (Simulando alta carga)...
+
+---------------------------------------------------
+Ô£à IDs Generados: 100000
+ÔØî Duplicados:    2
+ÔÅ▒´©Å Tiempo total:  0.399 segundos
+---------------------------------------------------
+ÔÜá´©Å RESULTADO: PRUEBA FALLIDA. SE ENCONTRARON DUPLICADOS.

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antonio Castro | Pronto</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --accent: #E11D48;
+            /* Pink/Red accent to match main site vibe or just clean white */
+            --bg-overlay: rgba(0, 0, 0, 0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Images/cover_bg.jpg');
+            /* Custom background */
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.95) 100%);
+            z-index: 2;
+        }
+
+        .container {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            border: 2px solid white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            background-color: white;
+            color: black;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.2);
+            background-color: #f0f0f0;
+        }
+
+        .social-icons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .social-icons a:hover {
+            opacity: 1;
+        }
+
+        .footer-note {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="logo-text">Antonio Castro</div>
+
+        <h1 class="main-title">Sitio En Preparación</h1>
+        <p class="subtitle">Estamos preparando el próximo gran sorteo. Mantente atento.</p>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/edmilcas95?igsh=aWR2cjBnN3Vna3Uw&utm_source=qr" target="_blank"
+                aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@edmilcas95?_r=1&_t=ZM-91hw6ZJGgVI" target="_blank" aria-label="TikTok"><i
+                    class="fab fa-tiktok"></i></a>
+        </div>
+
+        <div class="footer-note">
+            &copy; 2026 Antonio Castro. Todos los derechos reservados.°| powered by Fnix systems SpA
+        </div>
+    </div>
+
+    <script>
+        // Auto-redirect to Home if maintenance is OFF
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/config');
+                const config = await response.json();
+
+                let isMaintenance = config.maintenance && config.maintenance.active;
+
+                if (config.maintenance && config.maintenance.schedule_active) {
+                    const now = new Date();
+                    const start = new Date(config.maintenance.start);
+                    const end = new Date(config.maintenance.end);
+                    if (now >= start && now <= end) isMaintenance = true;
+                }
+
+                if (!isMaintenance && config.maintenance && config.maintenance.daily_active) {
+                    const now = new Date();
+                    const currentTime = now.getHours() * 60 + now.getMinutes();
+                    const [startH, startM] = (config.maintenance.daily_start || "00:00").split(':').map(Number);
+                    const [endH, endM] = (config.maintenance.daily_end || "00:00").split(':').map(Number);
+                    const startTime = startH * 60 + startM;
+                    const endTime = endH * 60 + endM;
+
+                    if (startTime < endTime) {
+                        if (currentTime >= startTime && currentTime < endTime) isMaintenance = true;
+                    } else {
+                        if (currentTime >= startTime || currentTime < endTime) isMaintenance = true;
+                    }
+                }
+
+                // If site is OPEN, go to home
+                if (!isMaintenance) {
+                    // Prevent caching issues with a timestamp
+                    window.location.href = '/?t=' + Date.now();
+                }
+            } catch (e) {
+                console.error("Error checking status:", e);
+            }
+        });
+    </script>
+</body>
+
+</html>
