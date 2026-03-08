@@ -3,7 +3,7 @@ const { WebpayPlus } = transbankSdk;
 
 // --- CONFIGURACIÓN TRANSBANK ---
 const COMMERCE_CODE = process.env.TBK_API_KEY_ID || '597055555532'; // Código de comercio de prueba
-const API_KEY = process.env.TBK_API_KEY_SECRET || '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A26E1DB'; // API Key de prueba
+const API_KEY = process.env.TBK_API_KEY_SECRET || '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C'; // API Key de prueba
 const BASE_URL = process.env.BASE_URL || 'https://antoniocastro.cl'; // Cambia a tu dominio en producción
 
 // Detección automática de Modo Prueba
