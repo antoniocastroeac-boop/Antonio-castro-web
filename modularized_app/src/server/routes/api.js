@@ -181,7 +181,8 @@ router.post('/create_payment', async (req, res) => {
             commerceOrder,
             'session_' + commerceOrder, // sessionId
             totalAmount,
-            `${BASE_URL}/api/payment_return`
+            `${BASE_URL}/api/payment_return`,
+            { commerceCode: COMMERCE_CODE, apiKey: API_KEY }
         );
 
         // Guardar orden pendiente
@@ -246,7 +247,7 @@ router.get('/check_status/:token', async (req, res) => {
             return res.json(mockData);
         }
 
-        const commitResponse = await WebpayPlus.Transaction.commit(token);
+        const commitResponse = await WebpayPlus.Transaction.commit(token, { commerceCode: COMMERCE_CODE, apiKey: API_KEY });
 
         let order = null;
         try {
@@ -259,65 +260,10 @@ router.get('/check_status/:token', async (req, res) => {
             // Update order status
             saveOrderLocally({ buy_order: commitResponse.buy_order }, 'PAGADO');
 
-            if (false) {
-                const ticketNumber = order.ticketNumber;
-
-            // Enviar Correo
-            const mailOptions = {
-            //     from: EMAIL_USER,
-            //     to: order.email,
-            //     subject: `¡Ticket #${ticketNumber} Confirmado! - Sorteo Stickers`,
-                html: `
-                    <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #000; color: #fff; max-width: 600px; margin: auto; border: 2px solid #0096c7; border-radius: 15px; overflow: hidden;">
-                        
-                        <!--Header / Logo Area -->
-                        <div style="background-color: #03045e; padding: 30px; text-align: center; border-bottom: 4px solid #0096c7;">
-                            <h1 style="color: #0096c7; margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 2px;">ANTONIO CASTRO</h1>
-                            <p style="color: #ffdd44; margin: 5px 0 0 0; font-size: 14px;">SORTEDOS PREMIUM</p>
-                        </div>
-
-                        <div style="padding: 30px; background: linear-gradient(180deg, #023e8a 0%, #000 100%);">
-                            
-                            <h2 style="color: #ffdd44; text-align: center; margin-top: 0;">¡Ya estás participando!</h2>
-                            
-                            <p style="font-size: 16px; color: #eee; line-height: 1.5;">Hola <strong>${order.name}</strong>,</p>
-                            <p style="font-size: 16px; color: #ccc; line-height: 1.5;">Tu compra ha sido procesada exitosamente. Aquí están los detalles oficiales de tu participación:</p>
-                            
-                            <!-- Ticket Card -->
-                            <div style="background-color: rgba(255, 255, 255, 0.1); border: 1px solid #0096c7; padding: 20px; border-radius: 10px; margin: 25px 0;">
-                                <p style="margin: 8px 0; font-size: 18px;"><strong>🎫 N° de Ticket:</strong> <span style="color: #ffdd44; font-size: 1.3em;">#${ticketNumber}</span></p>
-                                <p style="margin: 8px 0; font-size: 14px;"><strong>🔑 ID Sorteo:</strong> <code style="background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 4px; color: #0096c7; display: block; margin-top: 5px; word-break: break-all;">${commitResponse.buy_order}</code></p>
-                                <hr style="border: 0; border-top: 1px dashed rgba(255,255,255,0.2); margin: 15px 0;">
-                                <p style="margin: 5px 0; font-size: 14px; color: #aaa;"><strong>📅 Fecha:</strong> ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}</p>
-                                <p style="margin: 5px 0; font-size: 14px; color: #aaa;"><strong>💰 Monto:</strong> $${commitResponse.amount.toLocaleString()}</p>
-                            </div>
-
-                            <hr style="border: 0; border-top: 1px solid #03045e; margin: 30px 0;">
-                            
-                            <!-- Call to Action -->
-                            <div style="text-align: center;">
-                                <h3 style="color: #0096c7; margin-bottom: 20px;">¡Aquí están tus Stickers!</h3>
-                                <p style="color: #ddd; margin-bottom: 25px; font-size: 15px;">Descarga tu pack digital exclusivo ahora mismo:</p>
-                                
-                                <a href="${DRIVE_LINK}" style="background-color: #ffdd44; color: #03045e; padding: 16px 35px; text-decoration: none; font-weight: bold; border-radius: 50px; display: inline-block; font-size: 18px; box-shadow: 0 4px 15px rgba(255, 221, 68, 0.4); text-transform: uppercase; letter-spacing: 1px;">
-                                    VER STICKERS
-                                </a>
-                            </div>
-
-                        </div>
-                        
-                        <!--Footer -->
-                <div style="background-color: #000; padding: 20px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #222;">
-                    <p>Guarda este correo como tu comprobante oficial.</p>
-                    <p>&copy; ${new Date().getFullYear()} Antonio Castro. Todos los derechos reservados.</p>
-                </div>
-                    </div>
-                `
-            };
-            await transporter.sendMail(mailOptions);
+            res.json({ status: 2 });
+        } else {
+            res.json({ status: 0 });
         }
-
-        res.json({ status: 2 });
 
     } catch (error) {
         console.error("Error verificando status:", error);

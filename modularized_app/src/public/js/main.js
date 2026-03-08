@@ -153,7 +153,7 @@ function closeModal() {
 
     // Asegurar que el botón de pago esté restaurado
     const payButton = document.getElementById('payButton');
-    payButton.innerHTML = 'GENERAR ORDEN DE PAGO (Flow)';
+    payButton.innerHTML = 'PAGAR';
     payButton.disabled = false;
     isProcessing = false;
 
@@ -264,7 +264,7 @@ async function procesarPago() {
         showNotification("Error: No se pudo conectar con la pasarela de pago. Intenta de nuevo.", 'error');
 
         // Restaurar el estado del botón
-        payButton.innerHTML = 'GENERAR ORDEN DE PAGO (Flow)';
+        payButton.innerHTML = 'PAGAR';
         payButton.disabled = false;
         isProcessing = false;
     }

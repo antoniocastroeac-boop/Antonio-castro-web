@@ -1,12 +1,10 @@
-const { WebpayPlus } = require('transbank-sdk').WebpayPlus;
-
-// Configurar para testing (cambiar a configureForProduction() en producción)
-WebpayPlus.configureForTesting();
+const transbankSdk = require('transbank-sdk');
+const { WebpayPlus } = transbankSdk;
 
 // --- CONFIGURACIÓN TRANSBANK ---
 const COMMERCE_CODE = process.env.TBK_COMMERCE_CODE || '597055555532'; // Código de comercio de prueba
 const API_KEY = process.env.TBK_API_KEY || '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A26E1DB'; // API Key de prueba
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.BASE_URL || 'https://antoniocastro.cl'; // Cambia a tu dominio en producción
 
 // Detección automática de Modo Prueba
 const IS_TEST_MODE = COMMERCE_CODE === '597055555532';
